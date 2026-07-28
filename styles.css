@@ -1,0 +1,719 @@
+/* styles.css */
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&display=swap');
+
+/* --- VARIÁVEIS DE TEMA --- */
+body.dark-theme {
+    --bg-color: #0d1117;
+    --card-bg: #161b22;
+    --header-bg: #161b22;
+    --text-color: #00ff66;
+    --text-muted: #00b347;
+    --border-color: #00ff6633;
+    --primary-color: #00ff66;
+    --primary-btn-text: #0d1117;
+    --secondary-color: #21262d;
+    --secondary-btn-text: #00ff66;
+    --danger-color: #ff3333;
+    --input-bg: #0d1117;
+    --box-shadow: 0 0 10px rgba(0, 255, 102, 0.15);
+}
+
+body.light-theme {
+    --bg-color: #f5f7fa;
+    --card-bg: #ffffff;
+    --header-bg: #ffffff;
+    --text-color: #333333;
+    --text-muted: #6c757d;
+    --border-color: #dddddd;
+    --primary-color: #007bff;
+    --primary-btn-text: #ffffff;
+    --secondary-color: #6c757d;
+    --secondary-btn-text: #ffffff;
+    --danger-color: #dc3545;
+    --input-bg: #ffffff;
+    --box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+}
+
+:root {
+    --border-radius: 6px;
+    --transition: all 0.2s ease-in-out;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Fira Code', Consolas, Monaco, 'Courier New', monospace;
+    font-size: 88%;
+    line-height: 1.5;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    transition: var(--transition);
+}
+
+/* Container Principal */
+.container {
+    width: 90%;
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* =========================================
+   HEADER & NAVEGAÇÃO
+   ========================================= */
+header {
+    background-color: var(--header-bg);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--box-shadow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+}
+
+.logo h2 {
+    color: var(--primary-color);
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+#main-nav ul {
+    display: flex;
+    list-style: none;
+    gap: 8px;
+    align-items: center;
+}
+
+#main-nav a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: var(--border-radius);
+    border: 1px solid transparent;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+#main-nav a:hover, 
+#main-nav a.active {
+    background-color: var(--secondary-color);
+    border-color: var(--border-color);
+    color: var(--primary-color);
+}
+
+/* ÁREA DE AÇÕES (IDIOMA, TEMA E LOGIN) */
+.auth-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Seletor de Idioma */
+.lang-select {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    border: 1px solid var(--border-color);
+    padding: 6px 8px;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    outline: none;
+}
+
+/* Botão Alternar Tema Sol/Lua */
+.theme-toggle {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--primary-color);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    transition: var(--transition);
+    flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+    box-shadow: var(--box-shadow);
+    transform: scale(1.05);
+}
+
+/* Usuário Logado */
+#user-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+}
+
+#user-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--border-color);
+}
+
+/* Botões Padronizados */
+.btn {
+    padding: 7px 14px;
+    font-size: 0.82rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    transition: var(--transition);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--primary-btn-text);
+}
+
+.btn-secondary {
+    background-color: var(--secondary-color);
+    color: var(--secondary-btn-text);
+}
+
+.btn-danger {
+    background-color: transparent;
+    color: var(--danger-color);
+    border-color: var(--danger-color);
+}
+
+.btn:hover {
+    opacity: 0.9;
+    box-shadow: var(--box-shadow);
+    transform: translateY(-1px);
+}
+
+/* =========================================
+   MODAIS
+   ========================================= */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(3px);
+}
+
+.modal-content {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    margin: 5% auto;
+    padding: 24px;
+    border-radius: var(--border-radius);
+    width: 90%;
+    max-width: 440px;
+    position: relative;
+    box-shadow: var(--box-shadow);
+    max-height: 85vh;
+    overflow-y: auto;
+    animation: modalOpen 0.2s ease-out;
+}
+
+@keyframes modalOpen {
+    from { opacity: 0; transform: translateY(-15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.close {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    color: var(--text-muted);
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: var(--transition);
+    line-height: 1;
+}
+
+.close:hover {
+    color: var(--primary-color);
+}
+
+.modal-content h2 {
+    font-size: 1.15rem;
+    margin-bottom: 18px;
+    text-align: center;
+    color: var(--primary-color);
+}
+
+.modal-content form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Formulários e Inputs */
+input, select, textarea {
+    background-color: var(--input-bg);
+    color: var(--text-color);
+    padding: 9px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-family: inherit;
+    font-size: 0.85rem;
+    width: 100%;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: var(--box-shadow);
+}
+
+.error-message {
+    color: var(--danger-color);
+    text-align: center;
+    margin-top: 8px;
+    font-size: 0.8rem;
+}
+
+/* Painel Admin */
+.admin-modal {
+    max-width: 750px;
+}
+
+.admin-stats {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 15px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    text-align: center;
+    flex: 1;
+}
+
+.stat-card h3 {
+    color: var(--primary-color);
+    font-size: 1.6rem;
+    margin-bottom: 4px;
+}
+
+.admin-section {
+    margin-bottom: 20px;
+}
+
+.admin-section h3 {
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    color: var(--primary-color);
+}
+
+.posts-list, .users-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.post-card, .user-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 10px 14px;
+    border-radius: var(--border-radius);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+}
+
+/* =========================================
+   ESTILOS DE PÁGINAS E CONTEÚDO
+   ========================================= */
+.page {
+    display: none;
+    padding: 24px 0;
+}
+
+.page.active {
+    display: block;
+}
+
+h2 {
+    color: var(--primary-color);
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Home / Hero */
+.hero {
+    text-align: center;
+    padding: 20px 0 30px 0;
+}
+
+.hero h1 {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.hero p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+/* Formulário de Criação */
+#post-form {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 24px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Feed & Filtros */
+.feed-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.search-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.posts-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 18px;
+}
+
+.post-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.post-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--box-shadow);
+}
+
+.post-content {
+    padding: 16px;
+}
+
+.post-title {
+    font-size: 1rem;
+    margin-bottom: 8px;
+    color: var(--primary-color);
+}
+
+.post-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.post-category {
+    background-color: var(--secondary-color);
+    border: 1px solid var(--border-color);
+    color: var(--primary-color);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.7rem;
+}
+
+.post-description {
+    margin-bottom: 12px;
+    font-size: 0.85rem;
+    color: var(--text-color);
+}
+
+.post-price {
+    font-weight: bold;
+    color: var(--primary-color);
+    font-size: 0.95rem;
+}
+
+.post-phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--primary-color);
+    text-decoration: none;
+    font-size: 0.8rem;
+}
+
+/* Fórum (Reddit Style) */
+.forum-create-box {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    margin-bottom: 24px;
+}
+
+.forum-create-box h3 {
+    margin-bottom: 12px;
+    font-size: 1rem;
+    color: var(--primary-color);
+}
+
+.forum-create-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.forum-topic-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 18px;
+    margin-bottom: 18px;
+}
+
+.topic-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.topic-title {
+    font-size: 1.1rem;
+    color: var(--primary-color);
+    margin-bottom: 8px;
+}
+
+.topic-content {
+    font-size: 0.88rem;
+    color: var(--text-color);
+    margin-bottom: 12px;
+    white-space: pre-line;
+}
+
+.topic-actions {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.replies-container {
+    margin-top: 12px;
+    padding-left: 12px;
+    border-left: 2px solid var(--border-color);
+}
+
+.reply-item {
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    padding: 8px 12px;
+    border-radius: var(--border-radius);
+    margin-bottom: 8px;
+}
+
+.reply-header {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+}
+
+.reply-text {
+    font-size: 0.82rem;
+    color: var(--text-color);
+}
+
+.reply-form {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.reply-form input {
+    flex: 1;
+}
+
+/* Perfil */
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+.posts-section h3 {
+    margin-bottom: 15px;
+    font-size: 1rem;
+    color: var(--primary-color);
+}
+
+/* Seção de Recursos (Cards) */
+.features {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.feature-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    flex: 1;
+    min-width: 220px;
+    text-align: center;
+    transition: var(--transition);
+}
+
+.feature-card:hover {
+    box-shadow: var(--box-shadow);
+}
+
+.feature-card i {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.feature-card h3 {
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+}
+
+.feature-card p {
+    font-size: 0.8rem;
+}
+
+/* Rodapé */
+footer {
+    background-color: var(--header-bg);
+    border-top: 1px solid var(--border-color);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    padding: 14px 0;
+    margin-top: auto;
+}
+
+footer p {
+    text-align: center;
+}
+
+/* =========================================
+   RESPONSIVIDADE (MOBILE / TABLET)
+   ========================================= */
+@media (max-width: 768px) {
+    header .container {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    #main-nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .auth-section {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .feed-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-bar {
+        flex-direction: column;
+    }
+
+    .profile-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .admin-stats {
+        flex-direction: column;
+    }
+
+    /* Ações do Proprietário (Editar/Excluir) */
+    .owner-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border-color);
+}
+
+    .owner-actions .btn {
+    padding: 4px 10px;
+    font-size: 0.75rem;
+}
+
+}

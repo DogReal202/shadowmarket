@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketPlace Forum Network</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dark-theme">
+    <!-- Cabeçalho com Navegação -->
+    <header id="header">
+        <div class="container">
+            <div class="logo">
+                <h2><i class="fas fa-terminal"></i> MarketForum</h2>
+            </div>
+            <nav id="main-nav">
+                <ul>
+                    <li><a href="#" id="home-link" data-i18n="navHome">Início</a></li>
+                    <li><a href="#" id="create-post-link" data-i18n="navCreate">Criar Anúncio</a></li>
+                    <li><a href="#" id="feed-link" data-i18n="navFeed">Anúncios</a></li>
+                    <li><a href="#" id="forum-link" data-i18n="navForum">Fórum</a></li>
+                    <li><a href="#" id="profile-link" data-i18n="navProfile">Perfil</a></li>
+                    <li id="admin-panel-li" style="display: none;"><a href="#" id="admin-panel-link" data-i18n="navAdmin">Painel Admin</a></li>
+                </ul>
+            </nav>
+            <div class="auth-section">
+                <!-- Seletor de Idioma -->
+                <select id="language-select" class="lang-select" title="Alterar Idioma">
+                    <option value="pt">PT 🇧🇷</option>
+                    <option value="en">EN 🇺🇸</option>
+                    <option value="zh">ZH 🇨🇳</option>
+                </select>
+
+                <!-- Botão de Alternar Tema (Sol / Lua) -->
+                <button id="theme-toggle-btn" class="theme-toggle" title="Alternar Tema">
+                    <i id="theme-icon" class="fas fa-sun"></i>
+                </button>
+                
+                <button id="login-btn" class="btn btn-primary" data-i18n="btnLogin">Entrar</button>
+                <button id="register-btn" class="btn btn-secondary" data-i18n="btnRegister">Cadastrar</button>
+                <div id="user-info" style="display: none;">
+                    <span id="user-name"></span>
+                    <img id="user-avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 24 24' fill='none' stroke='%2300ff66' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='5'%3E%3C/circle%3E%3Cpath d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'%3E%3C/path%3E%3C/svg%3E" alt="Avatar">
+                    <button id="logout-btn" class="btn btn-danger" data-i18n="btnLogout">Sair</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Modais de Autenticação -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 data-i18n="modalLoginTitle">Acessar sua Conta</h2>
+            <form id="login-form">
+                <input type="email" id="login-email" placeholder="E-mail" data-i18n-ph="phEmail" required>
+                <input type="password" id="login-password" placeholder="Senha" data-i18n-ph="phPassword" required>
+                <button type="submit" class="btn btn-primary" data-i18n="btnLogin">Entrar</button>
+                <p id="login-error" class="error-message"></p>
+            </form>
+        </div>
+    </div>
+
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 data-i18n="modalRegisterTitle">Criar Nova Conta</h2>
+            <form id="register-form">
+                <input type="text" id="register-name" placeholder="Nome Completo" data-i18n-ph="phFullName" required>
+                <input type="email" id="register-email" placeholder="E-mail" data-i18n-ph="phEmail" required>
+                <input type="password" id="register-password" placeholder="Senha" data-i18n-ph="phPassword" required>
+                <select id="account-type" required>
+                    <option value="" data-i18n="optSelectAccount">Selecione o Tipo de Conta</option>
+                    <option value="buyer" data-i18n="optBuyer">Comprador / Cliente</option>
+                    <option value="seller" data-i18n="optSeller">Vendedor / Prestador de Serviço</option>
+                </select>
+                <button type="submit" class="btn btn-primary" data-i18n="btnRegister">Cadastrar</button>
+                <p id="register-error" class="error-message"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Edição de Anúncio -->
+    <div id="edit-post-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 data-i18n="modalEditPostTitle">Editar Anúncio</h2>
+            <form id="edit-post-form">
+                <input type="hidden" id="edit-post-id">
+                <input type="text" id="edit-post-title" placeholder="Título" data-i18n-ph="phTitle" required>
+                <select id="edit-post-category" required>
+                    <option value="product" data-i18n="optProduct">Produto</option>
+                    <option value="service" data-i18n="optService">Serviço</option>
+                </select>
+                <input type="number" id="edit-post-price" placeholder="Preço" data-i18n-ph="phPrice" min="0" step="0.01">
+                <textarea id="edit-post-description" placeholder="Descrição" data-i18n-ph="phDescription" required></textarea>
+                <input type="tel" id="edit-post-phone" placeholder="Telefone / WhatsApp" data-i18n-ph="phPhone">
+                <button type="submit" class="btn btn-primary" data-i18n="btnSave">Salvar Alterações</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Painel do Administrador -->
+    <div id="admin-modal" class="modal">
+        <div class="modal-content admin-modal">
+            <span class="close">&times;</span>
+            <h2 data-i18n="adminTitle">Painel de Controle do Admin</h2>
+            
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <h3 id="total-users">0</h3>
+                    <p data-i18n="adminTotalUsers">Total de Usuários</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="total-posts">0</h3>
+                    <p data-i18n="adminTotalPosts">Total de Anúncios</p>
+                </div>
+            </div>
+            
+            <div class="admin-section">
+                <h3 data-i18n="adminManagePosts">Gerenciar Anúncios</h3>
+                <div id="posts-list" class="posts-list"></div>
+            </div>
+            
+            <div class="admin-section">
+                <h3 data-i18n="adminManageUsers">Gerenciar Usuários</h3>
+                <div id="users-list" class="users-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Conteúdo Principal -->
+    <main class="container">
+        <!-- Página Inicial -->
+        <section id="home-page" class="page active">
+            <div class="hero">
+                <h1 data-i18n="heroTitle">Bem-vindo ao MarketForum</h1>
+                <p data-i18n="heroSubtitle">Sua plataforma em modo terminal para compra, venda e conexão com prestadores de serviço.</p>
+                <div class="hero-buttons">
+                    <button id="create-post-btn" class="btn btn-primary" data-i18n="heroCreateBtn">Criar Anúncio</button>
+                    <button id="view-feed-btn" class="btn btn-secondary" data-i18n="heroExploreBtn">Explorar Anúncios</button>
+                </div>
+            </div>
+            
+            <div class="features">
+                <div class="feature-card">
+                    <i class="fas fa-tags fa-3x"></i>
+                    <h3 data-i18n="featMarketTitle">Marketplace</h3>
+                    <p data-i18n="featMarketDesc">Compre e venda produtos com facilidade. Encontre o que precisa ou publique sua oferta.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-comments fa-3x"></i>
+                    <h3 data-i18n="featForumTitle">Fórum da Comunidade</h3>
+                    <p data-i18n="featForumDesc">Conecte-se com outros usuários, tire dúvidas e compartilhe experiências.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-users fa-3x"></i>
+                    <h3 data-i18n="featSocialTitle">Rede Social</h3>
+                    <p data-i18n="featSocialDesc">Crie conexões e construa relacionamentos com pessoas da sua comunidade.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Página Criar Anúncio -->
+        <section id="create-post-page" class="page">
+            <h2 data-i18n="createListingTitle">Criar Novo Anúncio</h2>
+            <form id="post-form">
+                <input type="text" id="post-title" placeholder="Título" data-i18n-ph="phTitle" required>
+                <select id="post-category" required>
+                    <option value="" data-i18n="optSelectCategory">Selecione a Categoria</option>
+                    <option value="product" data-i18n="optProduct">Produto</option>
+                    <option value="service" data-i18n="optService">Serviço</option>
+                </select>
+                <input type="number" id="post-price" placeholder="Preço (R$)" data-i18n-ph="phPrice" min="0" step="0.01">
+                <textarea id="post-description" placeholder="Descrição detalhada" data-i18n-ph="phDescription" required></textarea>
+                <input type="tel" id="post-phone" placeholder="Telefone / WhatsApp" data-i18n-ph="phPhone">
+                <button type="submit" class="btn btn-primary" data-i18n="btnPublishPost">Publicar Anúncio</button>
+            </form>
+        </section>
+
+        <!-- Página Feed de Anúncios -->
+        <section id="feed-page" class="page">
+            <div class="feed-header">
+                <h2 data-i18n="feedTitle">Últimos Anúncios</h2>
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="Buscar anúncios..." data-i18n-ph="phSearchListings">
+                    <select id="category-filter">
+                        <option value="" data-i18n="optAllCategories">Todas as Categorias</option>
+                        <option value="product" data-i18n="optProducts">Produtos</option>
+                        <option value="service" data-i18n="optServices">Serviços</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div id="posts-container" class="posts-container"></div>
+        </section>
+
+        <!-- Página Fórum (Estilo Reddit) -->
+        <section id="forum-page" class="page">
+            <h2 data-i18n="forumTitle">Fórum da Comunidade</h2>
+            <div class="forum-create-box">
+                <h3 data-i18n="forumStartDiscussion">Iniciar uma Nova Discussão</h3>
+                <form id="forum-topic-form">
+                    <input type="text" id="topic-title" placeholder="Título da discussão..." data-i18n-ph="phTopicTitle" required>
+                    <textarea id="topic-content" placeholder="O que você gostaria de discutir?" data-i18n-ph="phTopicContent" required></textarea>
+                    <button type="submit" class="btn btn-primary" data-i18n="btnPostTopic">Publicar Tópico</button>
+                </form>
+            </div>
+
+            <div class="forum-feed">
+                <h3 data-i18n="forumRecentDiscussions">Discussões Recentes</h3>
+                <div id="forum-topics-container"></div>
+            </div>
+        </section>
+
+        <!-- Página de Perfil -->
+        <section id="profile-page" class="page">
+            <div class="profile-header">
+                <img id="profile-avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 24 24' fill='none' stroke='%2300ff66' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='5'%3E%3C/circle%3E%3Cpath d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'%3E%3C/path%3E%3C/svg%3E" alt="Avatar">
+                <div>
+                    <h2 id="profile-name">Nome do Usuário</h2>
+                    <p id="profile-email">usuario@exemplo.com</p>
+                    <p id="profile-type">Tipo de Conta</p>
+                </div>
+            </div>
+            
+            <div class="posts-section">
+                <h3 data-i18n="profileYourListings">Seus Anúncios</h3>
+                <div id="user-posts-container" class="posts-container"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="container">
+            <p>&copy; Feito por VpC e ArtasDog. Copia nao comedia!</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
